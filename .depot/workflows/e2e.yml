@@ -21,8 +21,8 @@ jobs:
           #   destination: arch=arm64,platform=iOS Simulator,OS=18.6,name=iPhone 16
           #   xcode: /Applications/Xcode_26.1.app
           - os: depot-macos-beta
-            destination: arch=arm64,platform=iOS Simulator,OS=27.0,name=iPhone 18
-            xcode: /Applications/Xcode_27.0.app
+            destination: arch=arm64,platform=iOS Simulator,OS=27.2,name=iPhone 18
+            xcode: /Applications/Xcode_27.3.app
     name: Build and Test
     runs-on: ${{ matrix.os }}
     env:
