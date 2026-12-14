@@ -35,9 +35,13 @@ jobs:
       run: wget "https://raw.githubusercontent.com/firebase/quickstart-ios/master/mock-GoogleService-Info.plist" -O GoogleService-Info.plist
     - name: test tcc hancks
       run: |
-        sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "INSERT OR IGNORE INTO access VALUES('kTCCServiceDeveloperTool','com.apple.bash',0,0,4,1,NULL,NULL,0,'UNUSED',NULL,NULL,1756139927,NULL,NULL,'UNUSED',1756139927)"
-        sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "INSERT OR IGNORE INTO access VALUES('kTCCServiceDeveloperTool','com.apple.zsh',0,0,4,1,NULL,NULL,0,'UNUSED',NULL,NULL,1756139927,NULL,NULL,'UNUSED',1756139927)"
-        sudo sqlite3 "/Library/Application Support/com.apple.TCC/TCC.db" "INSERT OR IGNORE INTO access VALUES('kTCCServiceDeveloperTool','$(realpath /Users/runner/runner)/bin/Runner.Listener',1,0,4,1,NULL,NULL,0,'UNUSED',NULL, NULL,1756139927,NULL,NULL,'UNUSED',1756139927)"
+        # Name the columns explicitly: macOS 27 added `one_time_reprompt_eligible` and
+        # `reminder_count` to the access table, so positional inserts no longer match.
+        TCC_DB="/Library/Application Support/com.apple.TCC/TCC.db"
+        TCC_COLS="service,client,client_type,auth_value,auth_reason,auth_version,csreq,policy_id,indirect_object_identifier_type,indirect_object_identifier,indirect_object_code_identity,flags,last_modified,pid,pid_version,boot_uuid,last_reminded"
+        sudo sqlite3 "$TCC_DB" "INSERT OR IGNORE INTO access ($TCC_COLS) VALUES('kTCCServiceDeveloperTool','com.apple.bash',0,2,4,1,NULL,NULL,0,'UNUSED',NULL,NULL,1756139927,NULL,NULL,'UNUSED',1756139927)"
+        sudo sqlite3 "$TCC_DB" "INSERT OR IGNORE INTO access ($TCC_COLS) VALUES('kTCCServiceDeveloperTool','com.apple.zsh',0,2,4,1,NULL,NULL,0,'UNUSED',NULL,NULL,1756139927,NULL,NULL,'UNUSED',1756139927)"
+        sudo sqlite3 "$TCC_DB" "INSERT OR IGNORE INTO access ($TCC_COLS) VALUES('kTCCServiceDeveloperTool','$(realpath /Users/runner/runner)/bin/Runner.Listener',1,2,4,1,NULL,NULL,0,'UNUSED',NULL,NULL,1756139927,NULL,NULL,'UNUSED',1756139927)"
     - name: xcode select
       run: sudo xcode-select -s "$XCODE"
     - name: Set env var
